@@ -142,8 +142,6 @@ module.exports = function (app, express) {
     },
   });
 
-  app.use(express.static("public"));
-
   require("console-stamp")(console, settings.TIME_FORMAT);
   morgan.token("time", () => formatDate(new Date()));
   app.use(

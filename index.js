@@ -7,6 +7,7 @@ const app = express();
 const settings = require("./controllers/settings.js");
 
 app.use(helmet({ contentSecurityPolicy: false }));
+app.use(express.static("public")); // Before the limiter, so that static files don't count
 
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000,
