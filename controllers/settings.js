@@ -1,3 +1,10 @@
+function parseTrustProxy(value) {
+  if (!value || value === "false") return false;
+  if (value === "true") return true;
+  if (/^\d+$/.test(value)) return Number(value); // hop count
+  return value; // addresses, subnets or names such as "loopback"
+}
+
 exports.PORT = process.env.PORT || 8080;
 exports.SECRET = process.env.SESSION_SECRET;
 if (!exports.SECRET) {
@@ -6,6 +13,7 @@ if (!exports.SECRET) {
   );
   process.exit(1);
 }
+exports.TRUST_PROXY = parseTrustProxy(process.env.TRUST_PROXY);
 exports.TIME_FORMAT = "dd mmm HH:MM:ss";
 exports.MOMENTJS_JOINED_FORMAT = "Do MMMM YYYY";
 exports.MOMENTJS_ACTIVITY_FORMAT = "Do MMM h:mm A";

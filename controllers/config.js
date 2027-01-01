@@ -142,8 +142,6 @@ module.exports = function (app, express) {
     },
   });
 
-  app.use(express.static("public"));
-
   require("console-stamp")(console, settings.TIME_FORMAT);
   morgan.token("time", () => formatDate(new Date()));
   app.use(
@@ -155,6 +153,14 @@ module.exports = function (app, express) {
   app.use(express.json());
 
   const isProduction = app.get("env") === "production";
+
+  // Behind an HTTPS proxy, req.secure (needed for the Secure session cookie) and
+  // req.ip (used by the rate limiters) only reflect the client when the proxy is trusted.
+  if (settings.TRUST_PROXY) {
+    app.set("trust proxy", settings.TRUST_PROXY);
+  } else if (isProduction) {
+    console.warn("WARNING: TRUST_PROXY is not set; production session cookies need an HTTPS proxy");
+  }
 
   app.use(
     session({
